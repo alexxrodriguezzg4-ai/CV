@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Alejandro Rodríguez García | Técnico de Sistemas IT</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+    --navy:#10243e;
+    --blue:#1677ff;
+    --cyan:#42b7ff;
+    --ink:#172033;
+    --muted:#667085;
+    --line:#e8edf5;
+    --page:#eef3f8;
+}
+body{
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:
+        radial-gradient(circle at 90% 10%,rgba(66,183,255,.12),transparent 22rem),
+        var(--page);
+    color:var(--ink);
+    line-height:1.6;
+}
+.cv{
+    width:min(1120px,calc(100% - 48px));
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:300px 1fr;
+    background:#fff;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 24px 60px rgba(16,36,62,.14);
+}
+.sidebar{
+    background:linear-gradient(150deg,#142e50 0%,#10243e 72%);
+    color:#fff;
+    padding:42px 34px;
+}
+.photo-wrap{
+    position:relative;
+    width:190px;
+    height:190px;
+    margin:0 auto 28px;
+}
+.photo-wrap::before{
+    content:"";
+    position:absolute;
+    inset:-8px;
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:50%;
+}
+.photo-wrap::after{
+    content:"";
+    position:absolute;
+    width:16px;
+    height:16px;
+    right:3px;
+    bottom:24px;
+    background:#45d58b;
+    border:4px solid var(--navy);
+    border-radius:50%;
+}
+.foto-container{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    overflow:hidden;
+    background:#dfe9f5;
+}
+.foto-container img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 23%;
+}
+.sidebar h2{
+    color:#fff;
+    font-size:.78rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    margin:30px 0 15px;
+    padding-bottom:9px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+.sidebar h2:first-of-type{margin-top:0}
+.sidebar p,.sidebar li{color:#dce7f4;font-size:.92rem}
+.sidebar ul{list-style:none}
+.sidebar li{margin:11px 0}
+.contact-item{
+    display:grid;
+    grid-template-columns:32px 1fr;
+    align-items:start;
+    gap:8px;
+    margin:12px 0;
+}
+.contact-icon{
+    width:32px;height:32px;
+    display:grid;place-items:center;
+    background:rgba(66,183,255,.12);
+    color:#72c9ff;
+    border-radius:8px;
+    font-size:.9rem;
+}
+.contact-item strong{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#88b7d8}
+.contact-item span{display:block;font-size:.88rem;word-break:break-word}
+.skill-list li{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+.skill-list li::before{
+    content:"";
+    width:7px;height:7px;
+    flex:0 0 7px;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 12px rgba(66,183,255,.8);
+}
+.main{
+    padding:48px 52px 42px;
+}
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding-bottom:30px;
+    margin-bottom:28px;
+    border-bottom:1px solid var(--line);
+}
+.eyebrow{
+    color:var(--blue);
+    font-size:.78rem;
+    font-weight:800;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    margin-bottom:8px;
+}
+.hero h1{
+    max-width:560px;
+    color:var(--navy);
+    font-size:clamp(2rem,4vw,3.15rem);
+    line-height:1.08;
+    letter-spacing:-.035em;
+}
+.availability{
+    flex:0 0 auto;
+    padding:9px 12px;
+    border-radius:999px;
+    background:#edf9f3;
+    color:#267d56;
+    font-size:.78rem;
+    font-weight:700;
+}
+.availability::before{
+    content:"";
+    display:inline-block;
+    width:7px;height:7px;
+    margin-right:7px;
+    background:#45c98a;
+    border-radius:50%;
+}
+.card{margin-bottom:26px}
+.card h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--navy);
+    font-size:1.08rem;
+    margin-bottom:14px;
+}
+.card h2::before{
+    content:"";
+    width:4px;height:22px;
+    border-radius:4px;
+    background:linear-gradient(var(--cyan),var(--blue));
+}
+.profile-text{color:#566176;font-size:.98rem;max-width:720px}
+.experience-item{
+    position:relative;
+    padding:18px 20px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:linear-gradient(135deg,#fff,#fafdff);
+}
+.experience-item strong{
+    display:block;
+    color:var(--navy);
+    font-size:1rem;
+}
+.experience-item span{color:var(--blue);font-size:.88rem;font-weight:700}
+.knowledge-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+}
+.knowledge-grid span{
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fbfdff;
+    color:#4d5a70;
+    font-size:.86rem;
+}
+.knowledge-grid span::before{content:"›";margin-right:8px;color:var(--blue);font-weight:900}
+.formation-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.formation-list li{
+    position:relative;
+    padding:10px 12px 10px 30px;
+    color:#566176;
+    font-size:.86rem;
+    border-bottom:1px solid var(--line);
+}
+.formation-list li::before{
+    content:"✓";
+    position:absolute;
+    left:8px;
+    color:#1677ff;
+    font-weight:800;
+}
+.github-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    padding:18px;
+    border-radius:14px;
+    background:#f5f8fc;
+}
+.github-row p{color:var(--muted);font-size:.9rem}
+.btn{
+    display:inline-block;
+    flex:0 0 auto;
+    padding:11px 18px;
+    border-radius:9px;
+    background:var(--navy);
+    color:#fff;
+    text-decoration:none;
+    font-size:.86rem;
+    font-weight:700;
+    transition:.2s ease;
+}
+.btn:hover{background:var(--blue);transform:translateY(-2px);box-shadow:0 8px 20px rgba(22,119,255,.22)}
+.footer{
+    grid-column:1/-1;
+    text-align:center;
+    padding:16px;
+    background:#0c1d33;
+    color:#aebbd0;
+    font-size:.78rem;
+}
+@media(max-width:850px){
+    .cv{grid-template-columns:1fr;width:min(680px,calc(100% - 28px));margin:14px auto}
+    .sidebar{display:grid;grid-template-columns:190px 1fr;gap:28px}
+    .photo-wrap{grid-row:1/4}
+    .main{padding:38px 34px}
+}
+@media(max-width:580px){
+    .cv{width:calc(100% - 20px)}
+    .sidebar{display:block;padding:32px 24px}
+    .main{padding:32px 22px}
+    .photo-wrap{width:150px;height:150px;margin-bottom:34px}
+    .hero{align-items:flex-start}
+    .availability{display:none}
+    .hero h1{font-size:2.15rem}
+    .knowledge-grid,.formation-list{grid-template-columns:1fr}
+    .github-row{align-items:flex-start;flex-direction:column}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="cv">
+    <aside class="sidebar">
+        <div class="photo-wrap">
+            <div class="foto-container">
+                <img src="fotocv.JPEG" alt="Alejandro Rodríguez García">
+            </div>
+        </div>
+
+        <section>
+            <h2>Contacto</h2>
+            <div class="contact-item">
+                <div class="contact-icon">@</div>
+                <div><strong>Email</strong><span>alexx.rodriguezzg4@gmail.com</span></div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">TEL</div>
+                <div><strong>Teléfono</strong><span>640 06 58 68</span></div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">MAD</div>
+                <div><strong>Ubicación</strong><span>Madrid, España</span></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Especialidades</h2>
+            <ul class="skill-list">
+                <li>Microsoft 365</li>
+                <li>Windows Server</li>
+                <li>Active Directory</li>
+                <li>Azure</li>
+                <li>PowerShell</li>
+            </ul>
+        </section>
+    </aside>
+
+    <main class="main">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Currículum profesional</p>
+                <h1>Alejandro Rodríguez García</h1>
+                <p>Técnico de Sistemas IT</p>
+            </div>
+            <span class="availability">Disponible</span>
+        </header>
+
+        <section class="card">
+            <h2>Perfil Profesional</h2>
+            <p class="profile-text">
+                Técnico informático especializado en administración de sistemas,
+                Microsoft 365, soporte técnico, redes y automatización mediante
+                PowerShell. Experiencia en resolución de incidencias, gestión de
+                usuarios y mantenimiento de infraestructuras Windows.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Experiencia Profesional</h2>
+            <div class="experience-item">
+                <strong>Técnico de Sistemas IT</strong>
+                <span>Sener Ingeniería, S.A.</span>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Conocimientos Técnicos</h2>
+            <div class="knowledge-grid">
+                <span>Microsoft 365</span>
+                <span>Windows 10 y Windows 11</span>
+                <span>Windows Server</span>
+                <span>Active Directory</span>
+                <span>Azure</span>
+                <span>PowerShell</span>
+                <span>Redes TCP/IP</span>
+                <span>Virtualización con VirtualBox</span>
+                <span>Soporte técnico remoto y presencial</span>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Formación</h2>
+            <ul class="formation-list">
+                <li>CFGS Administración de Sistemas Informáticos en Red (ASIR)</li>
+                <li>CFGM Sistemas Microinformáticos y Redes (SMR)</li>
+                <li>Curso de Cloud Computing</li>
+                <li>Curso de Firewall Humanos</li>
+                <li>Curso de Phising</li>
+                <li>Curso de Kickoff</li>
+                <li>Conceptos Básicos del Phising</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>GitHub</h2>
+            <div class="github-row">
+                <p>Explora los proyectos y desarrollos disponibles en mi perfil.</p>
+                <a href="#" class="btn">Ver proyectos</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Alejandro Rodríguez García</p>
+    </footer>
+</div>
+
+</body>
+</html>
